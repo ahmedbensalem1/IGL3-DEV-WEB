@@ -1,0 +1,129 @@
+<div class="panier-container">
+  <div class="panier-header">
+    <h2>🛒 Votre Panier</h2>
+    <div class="badge-total">{{ nombreTotalProduits }}</div>
+  </div>
+  
+  <div *ngIf="items.length === 0" class="panier-vide">
+    <div class="empty-icon">📦</div>
+    <h3>Votre panier est vide</h3>
+    <p>Explorez nos produits et ajoutez-les ici pour commencer vos achats</p>
+    <div class="suggestions">
+      <div class="suggestion">✨ Découvrez nos nouveautés</div>
+      <div class="suggestion">🔥 Produits populaires</div>
+      <div class="suggestion">💡 Suggestions personnalisées</div>
+    </div>
+  </div>
+  
+  <div *ngIf="items.length > 0" class="panier-rempli">
+    <div class="header-panier">
+      <span class="col-produit">Produit</span>
+      <span class="col-prix">Prix</span>
+      <span class="col-quantite">Quantité</span>
+      <span class="col-total">Total</span>
+      <span class="col-actions">Actions</span>
+    </div>
+    
+    <div class="liste-panier">
+      <div *ngFor="let item of items; let i = index" class="item-panier">
+        <div class="col-produit">
+          <div class="produit-info">
+            <div class="produit-image">
+              {{ item.nom.charAt(0).toUpperCase() }}
+            </div>
+            <div class="produit-details">
+              <strong class="nom-produit">{{ item.nom }}</strong>
+              <span class="ref-produit">REF: {{ i + 1000 }}</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-prix">
+          {{ item.prix | currency:'EUR':'symbol':'1.2-2' }}
+        </div>
+        
+        <div class="col-quantite">
+          <div class="quantite-controls">
+            <button (click)="diminuerQuantite(i)" 
+                    class="btn-quantite" 
+                    [disabled]="item.quantite <= 1">−</button>
+            <span class="quantite-value">{{ item.quantite }}</span>
+            <button (click)="augmenterQuantite(i)" class="btn-quantite">+</button>
+          </div>
+        </div>
+        
+        <div class="col-total">
+          {{ (item.prix * item.quantite) | currency:'EUR':'symbol':'1.2-2' }}
+        </div>
+        
+        <div class="col-actions">
+          <button (click)="supprimerItem(i)" 
+                  class="btn-supprimer" 
+                  title="Supprimer du panier">
+            🗑️
+          </button>
+        </div>
+      </div>
+    </div>
+    
+    <div class="resume-commande">
+      <h4>Résumé de la commande</h4>
+      
+      <div class="ligne-resume">
+        <span>Sous-total ({{ nombreTotalProduits }} produit(s)):</span>
+        <span>{{ sousTotal | currency:'EUR':'symbol':'1.2-2' }}</span>
+      </div>
+      
+      <div class="ligne-resume">
+        <span>
+          {{ statutLivraison }}
+          <span *ngIf="messageLivraisonGratuite" class="message-livraison">
+            {{ messageLivraisonGratuite }}
+          </span>
+        </span>
+        <span>{{ fraisLivraison | currency:'EUR':'symbol':'1.2-2' }}</span>
+      </div>
+      
+      <div class="ligne-resume total">
+        <span><strong>Total:</strong></span>
+        <span><strong>{{ total | currency:'EUR':'symbol':'1.2-2' }}</strong></span>
+      </div>
+    </div>
+
+    <div class="actions-panier">
+      <button (click)="viderPanier()" class="btn-vider">
+        🗑️ Vider le panier
+      </button>
+      
+      <button (click)="passerCommande()" class="btn-commander">
+        🚀 Commander maintenant
+      </button>
+    </div>
+
+    <div class="infos-supplementaires">
+      <div class="info-card">
+        <div class="info-icon">🔒</div>
+        <div class="info-text">
+          <strong>Paiement sécurisé</strong>
+          <span>Vos données sont protégées</span>
+        </div>
+      </div>
+      
+      <div class="info-card">
+        <div class="info-icon">🚚</div>
+        <div class="info-text">
+          <strong>Livraison rapide</strong>
+          <span>Expédition sous 24h</span>
+        </div>
+      </div>
+      
+      <div class="info-card">
+        <div class="info-icon">↩️</div>
+        <div class="info-text">
+          <strong>Retour facile</strong>
+          <span>30 jours pour changer d'avis</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

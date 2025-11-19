@@ -1,0 +1,17 @@
+<h3>Profil utilisateur</h3>
+
+<form>
+  <label>Prénom :</label>
+  <input type="text" [(ngModel)]="ProfilComponent.prenom" name="prenom">
+
+  <br><br>
+
+  <label>Âge :</label>
+  <input type="number" [(ngModel)]="ProfilComponent.age" name="age">
+</form>
+
+<hr>
+
+<h4>Données en temps réel :</h4>
+<p>Prénom : {{ ProfilComponent.prenom }}</p>
+<p>Âge : {{ ProfilComponent.age }}</p>

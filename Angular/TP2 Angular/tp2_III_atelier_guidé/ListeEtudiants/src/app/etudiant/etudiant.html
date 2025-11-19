@@ -1,0 +1,26 @@
+
+<table border="1">
+  <tr>
+    <th>ID</th><th>Nom</th><th>Prénom</th><th>Moyenne</th>
+  </tr>
+  <tr>
+    <td>{{ etudiant.id }}</td>
+    <td>{{ etudiant.name }}</td>
+    <td>{{ etudiant.lastname }}</td>
+    <td>{{ etudiant.average }}</td>
+  </tr>
+</table>
+<h2>{{etudiant.name}} Details</h2> 
+<div><B>id:</B>{{etudiant.id}}</div>
+<div><B>Nom:</B> {{etudiant.name | uppercase}}</div>
+
+<p>Moyenne : {{ etudiant.average | percent }}</p>
+<p>Date du jour : {{ today | date }}</p>
+<p>Prix : {{ 150 | currency:'EUR' }}</p>
+<h2>{{etudiant.name}}</h2>
+<div><strong> id: </strong> {{etudiant.id}}</div>
+<div>
+    <label><strong>name: </strong>
+        <input [(ngModel)]="etudiant.name" placeholder="name"/>
+    </label>
+</div>

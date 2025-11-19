@@ -1,0 +1,46 @@
+exercice 3:
+-----------
+• Le dossier src/ contient…
+
+-Le dossier src/ contient tout le code source de l’application Angular :
+-le code TypeScript (.ts),
+-les composants, modules et services,
+-les templates HTML,
+-les fichiers CSS/SCSS,
+-les assets (images, icônes…),
+-le point d’entrée de l’application (main.ts).
+
+• Le dossier node_modules/ contient…
+
+Le dossier node_modules/ contient toutes les dépendances installées via npm, c’est-à-dire les bibliothèques nécessaires pour exécuter et compiler l’application, y compris Angular et ses packages.
+
+• Le fichier angular.json contient…
+-Le fichier angular.json contient la configuration du projet Angular :
+-les options de compilation,
+-la configuration du serveur de développement,
+-la configuration des builds,
+-les chemins d’entrée (main.ts, index.html),
+-les styles et scripts globaux.
+
+• Le fichier package.json contient…
+
+-Le fichier package.json contient :
+-les dépendances du projet (Angular, RxJS, etc.),
+-les scripts npm (ex. : ng serve, ng build),
+-le nom et la version du projet,
+-les informations nécessaires pour npm.
+
+• Le fichier package-lock.json fournit…
+
+-Le fichier package-lock.json fournit :
+-une version exacte de chaque dépendance installée,
+-la structure complète de l’arbre des dépendances,
+-la garantie que les installations sont identiques sur toutes les machines (verrouillage des versions).
+
+• Le fichier tsconfig.json contient…
+
+-Le fichier tsconfig.json contient la configuration TypeScript du projet :
+-la version du compilateur TS,
+-les options de compilation (target, module…),
+-les répertoires inclus/exclus,
+-les chemins du projet.

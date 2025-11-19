@@ -1,0 +1,12 @@
+5/
+*Pourquoi faut-il déclarer les composants dans AppModule ?
+-->Parce qu’Angular doit savoir quels composants appartiennent au module avant de pouvoir les utiliser.
+Le rôle du module est d’organiser les composants, directives et pipes.
+Si un composant n’est pas déclaré, Angular ne le connaît pas → donc il ne peut pas l’afficher.
+
+*Rôle du tableau declarations dans @NgModule
+-->Le tableau declarations sert à enregistrer tous les composants, directives et pipes qui appartiennent au module.
+Ce tableau :
+-contient uniquement des composants, directives et pipes
+-permet à Angular de compiler et rendre ces éléments
+-fait partie du système de modularité d’Angular

@@ -1,0 +1,122 @@
+Créer un composant Etudiant:
+-------------------------------
+2) Rôle des fichiers
+
+a) etudiant.component.ts
+➡ Contient la classe du composant + décorateur @Component.
+
+b) etudiant.component.html
+➡ Le template HTML (la vue du composant).
+
+c) etudiant.component.css
+➡ Style CSS propre au composant.
+
+d) etudiant.component.spec.ts
+➡ Fichier de test unitaire (Jasmine/Karma).
+
+e) app.module.ts (mis à jour)
+➡ Déclare automatiquement EtudiantComponent
+
+
+
+3) Commentaire des fichiers
+✔ etudiant.component.ts
+
+Contient :
+
+l’import de Component
+
+le décorateur @Component
+
+selector, templateUrl, styleUrls
+
+classe EtudiantComponent
+
+✔ etudiant.component.html
+
+Contient un texte par défaut du composant.
+
+✔ etudiant.component.css
+
+Contient les styles propres au composant.
+
+✔ etudiant.component.spec.ts
+
+Contient des tests automatiques générés.
+
+
+6)Y a-t-il un changement ? Pourquoi ?
+
+✔ Oui, le nom apparaît.
+➡ Parce que le composant est déjà déclaré automatiquement dans app.module.ts lors de sa création.
+
+
+
+Créer et manipuler une Classe Etudiant:
+-----------------------------------------
+
+2/
+Export
+
+➡ Permet d'utiliser l'interface dans d'autres fichiers.
+
+Interface
+
+➡ Définit la forme/structure d’un objet (contrat), sans créer d’objet réel.
+
+ Différence entre déclarations
+Déclaration	Signification
+name: string	obligatoire
+name!: string	obligatoire mais ignoré par le compilateur avant initialisation
+name?: string	optionnel
+
+5/ La page ne s’affiche plus — pourquoi ?
+
+Parce que le template affiche encore :
+
+{{ etudiant }}
+
+
+Mais maintenant etudiant est un objet → Angular ne peut pas afficher un objet directement.
+
+6/ Que se passe-t-il ? Pourquoi ?
+
+✔ La page s’affiche correctement.
+➡ Parce qu’on affiche maintenant les propriétés de l’objet et non l’objet complet.
+
+7/ a) Que fait uppercase ?
+
+➡ Transforme le texte en MAJUSCULES.
+
+ b) Citer d’autres pipes intégrés
+
+lowercase
+
+uppercase
+
+date
+
+currency
+
+percent
+
+json
+
+c) Peut-on créer ses propres pipes ?
+
+✔ Oui
+➡ Avec la commande :
+
+ng generate pipe nomDuPipe
+
+slice
+
+Binding (liaisons)
+-------------------
+1/Que se passe-t-il ?
+
+Can’t bind to ‘ngModel’ since it isn’t a known property of ‘input’.
+
+Pourquoi ?
+
+Parce que FormsModule n’est pas importé.

@@ -1,0 +1,46 @@
+<div class="container">
+  <div class="stats-section">
+    <div class="stat-card">
+      <h3>Total des livres</h3>
+      <p class="count">{{ totalBooks }}</p>
+    </div>
+  </div>
+
+  <div class="filters-section">
+    <div class="search-box">
+      <input 
+        type="text" 
+        [(ngModel)]="searchTerm" 
+        placeholder="Rechercher par titre ou auteur..."
+        class="search-input">
+    </div>
+    
+    <div class="filter-controls">
+      <select [(ngModel)]="selectedCategory" class="filter-select">
+        <option value="">Toutes les catégories</option>
+        <option *ngFor="let category of categories" [value]="category">
+          {{ category }}
+        </option>
+      </select>
+
+      <select [(ngModel)]="selectedAvailability" class="filter-select">
+        <option value="">Tous</option>
+        <option value="available">Disponible</option>
+        <option value="unavailable">Non disponible</option>
+      </select>
+    </div>
+  </div>
+
+  <app-book-form 
+    [bookToEdit]="bookToEdit"
+    [categories]="categories"
+    (submitBook)="onFormSubmit($event)"
+    (cancelEdit)="cancelEdit()">
+  </app-book-form>
+
+  <app-book-list 
+    [books]="filteredBooks"
+    (delete)="deleteBook($event)"
+    (edit)="editBook($event)">
+  </app-book-list>
+</div>

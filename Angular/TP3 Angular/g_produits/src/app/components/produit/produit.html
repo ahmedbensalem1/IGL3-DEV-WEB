@@ -1,0 +1,53 @@
+<div class="produit-container">
+  <div [ngClass]="classeStatut"
+       [ngStyle]="{'opacity': enStock ? '1' : '0.5', 'transform': enStock ? 'scale(1)' : 'scale(0.98)'}">
+    
+    <h3>{{ nomProduit }}</h3>
+    
+    <div class="image-container">
+      <img [src]="imageUrl" [alt]="nomProduit" class="produit-image">
+      <div class="statut" [style.background-color]="couleurStatut">
+        {{ texteStatut }}
+      </div>
+    </div>
+    
+    <p class="description">{{ description }}</p>
+    <div class="prix-section">
+      <p class="prix-unitaire">
+        <strong>Prix unitaire: {{ prix | currency:'EUR':'symbol':'1.2-2' }}</strong>
+      </p>
+      
+      <div class="quantite-controls">
+        <label>Quantité:</label>
+        <div class="quantite-buttons">
+          <button (click)="diminuerQuantite()" class="btn-quantite" [disabled]="quantite <= 1">-</button>
+          <span class="quantite-value">{{ quantite }}</span>
+          <button (click)="augmenterQuantite()" class="btn-quantite">+</button>
+        </div>
+        <span class="prix-total">Total: {{ prixTotal | currency:'EUR':'symbol':'1.2-2' }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button (click)="toggleStock()" class="btn-toggle">
+      {{ enStock ? '🔄 Marquer Hors Stock' : '🔄 Marquer En Stock' }}
+    </button>
+
+    <button (click)="ajouterProduit()" 
+            [disabled]="!enStock" 
+            class="btn-ajouter">
+      🛒 Ajouter au Panier ({{ quantite }})
+    </button>
+  </div>
+
+  <div class="details-supplementaires">
+    <h4>Caractéristiques du produit</h4>
+    <ul class="caracteristiques">
+      <li>✅ Garantie 2 ans</li>
+      <li>✅ Livraison gratuite</li>
+      <li>✅ Retour sous 30 jours</li>
+      <li>✅ Support 24/7</li>
+    </ul>
+  </div>
+</div>

@@ -1,0 +1,60 @@
+Activité 1:
+----------
+1. src/app
+C’est le cœur de l’application Angular.
+Il contient :
+-les composants (components)
+-les modules (app.module.ts)
+-les services
+-les templates et styles internes
+
+2. src/assets
+Dossier utilisé pour stocker les ressources statiques :
+-images
+-icônes
+-fichiers JSON
+-fichiers audio / vidéo
+Ces fichiers sont copiés tels quels dans le build final.
+
+3. src/environments
+Contient les fichiers environment.ts et environment.prod.ts.
+Ils servent à définir des variables d’environnement :
+-API URLs
+-configuration développement / production
+Angular CLI remplace automatiquement ces fichiers selon le type de build.
+
+4. src/main.ts
+Fichier point d’entrée de l’application.
+Il :
+-démarre Angular
+-lance AppModule
+-initialise la plateforme browser
+
+5. src/index.html
+La page HTML principale.
+Angular y injecte automatiquement l’application via :
+<app-root></app-root>
+C’est le seul fichier HTML chargé directement par le navigateur.
+
+6. angular.json
+Fichier de configuration globale du workspace Angular :
+-paramètres de build
+-assets
+-styles globaux
+-scripts
+-entrée (main.ts) et sortie du build
+-configurations (dev / prod)
+
+7. package.json
+Contient :
+-les dépendances npm du projet
+-les scripts (ng serve, ng build…)
+-les informations du projet
+NPM utilise ce fichier pour installer et gérer les packages.
+
+8. tsconfig.json
+Fichier de configuration TypeScript :
+-version du compilateur
+-options de compilation
+-modules et chemins
+-fichiers inclus/exclus

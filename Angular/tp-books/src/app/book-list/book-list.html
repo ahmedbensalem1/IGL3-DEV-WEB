@@ -1,0 +1,30 @@
+<div style="padding: 20px; background: white;">
+  <h2>Liste des Livres</h2>
+  
+  <div *ngIf="!books || books.length === 0">
+    <p style="color: red;">AUCUN LIVRE RECU</p>
+  </div>
+
+  <div *ngIf="books && books.length > 0">
+    <p style="color: green;">LIVRES RECUS: {{ books.length }}</p>
+    
+    <table border="1" style="width: 100%; border-collapse: collapse;">
+      <thead>
+        <tr style="background: #f0f0f0;">
+          <th style="padding: 10px;">Titre</th>
+          <th style="padding: 10px;">Auteur</th>
+          <th style="padding: 10px;">Catégorie</th>
+          <th style="padding: 10px;">Disponible</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let book of books">
+          <td style="padding: 10px; color: black;">{{ book.title }}</td>
+          <td style="padding: 10px; color: black;">{{ book.author }}</td>
+          <td style="padding: 10px; color: black;">{{ book.category }}</td>
+          <td style="padding: 10px; color: black;">{{ book.isAvailable ? 'OUI' : 'NON' }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,114 @@
+Exercice 1:
+
+var x = 1;
+let y = 2;
+const z = 3;
+
+{
+    var x = 10;
+    let y = 20;
+    const z = 30;
+    console.log("Dans le bloc:", x, y, z); // 10, 20, 30
+}
+
+console.log("Hors du bloc:", x, y, z); // 10, 2, 3
+-----------------------------------------------------------------
+Exercice 2:
+
+function somme(a, b) {
+    return a + b;
+}
+
+const sommeArrow = (a, b) => {
+    return a + b;
+};
+
+const sommeImplicite = (a, b) => a + b; //7
+-----------------------------------------------------------------
+Exercice 3:
+const user = { name: "Noor", age: 10, city: "Tunis" };
+
+const { name, age } = user;
+
+console.log(name); // Noor
+console.log(age);  // 10
+-----------------------------------------------------------------
+Exercice 4:
+
+const arr1 = [1, 2, 3];
+const arr2 = [4, 5, 6];
+const fusion = [...arr1, ...arr2];
+console.log(fusion); // [1,2,3,4,5,6]
+
+// Copie d’objet puis modification
+const user1 = { name: "Ali", age: 25 };
+const user2 = { ...user1, age: 30 };
+console.log(user2); // { name: "Ali", age: 30 }
+-----------------------------------------------------------------
+Exercice 5:
+
+const livre = {
+    titre: "Le Petit Prince",
+    auteur: "Antoine de Saint-Exupéry",
+    annee: 1943,
+    getInfo() {
+        return `${this.titre} écrit par ${this.auteur} en ${this.annee}`;
+    }
+};
+
+console.log(livre.getInfo());
+----------------------------------------------------------------
+Exercice 6:
+class Etudiant {
+    constructor(nom, note) {
+        this.nom = nom;
+        this.note = note;
+    }
+
+    getMention() {
+        if (this.note >= 16) return "Très bien";
+        if (this.note >= 14) return "Bien";
+        if (this.note >= 10) return "Passable";
+        return "Échec";
+    }
+}
+
+const e1 = new Etudiant("Sara", 18);
+const e2 = new Etudiant("Mehdi", 13);
+const e3 = new Etudiant("Noor", 9);
+
+console.log(e1.nom, ":", e1.getMention());
+console.log(e2.nom, ":", e2.getMention()); 
+console.log(e3.nom, ":", e3.getMention());
+---------------------------------------------------------------------
+Exercice 7
+const notes = [12, 5, 17, 9, 20];
+1)
+const moyenne = notes.reduce((acc, n) => acc + n, 0) / notes.length;
+console.log("Moyenne:", moyenne); // 12.6
+
+2)
+const triDesc = [...notes].sort((a, b) => b - a);
+console.log("Tri décroissant:", triDesc); // [20,17,12,9,5]
+
+3)
+const admis = notes.filter(n => n >= 10);
+console.log("Notes admises:", admis); // [12,17,20]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

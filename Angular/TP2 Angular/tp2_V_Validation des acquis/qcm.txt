@@ -1,0 +1,133 @@
+Question 1 : Structure d’un projet Angular
+------------------------------------------
+
+Quel fichier sert de point d’entrée principal ?
+Réponse : b) main.ts
+
+C’est le fichier qui bootstrappe l’AppModule et démarre l’application Angular.
+
+Répertoire pour composants, services, etc. ?
+Réponse : c) src/app/
+
+C’est le dossier principal pour le code applicatif Angular.
+
+Rôle de angular.json ?
+Réponse : b) Définir les configurations de construction et options pour Angular CLI
+
+Il contient les chemins des fichiers, styles, scripts et configurations pour build/test/serve.
+
+Rôle de package.json ?
+Réponse : a) Il décrit les dépendances du projet et les scripts npm disponibles
+
+Il gère les packages npm nécessaires et les scripts utiles comme ng serve ou ng build.
+
+Rôle de tsconfig.json ?
+Réponse : a) Configurer les options de compilation TypeScript pour le projet
+
+Définit le compilateur TypeScript, les chemins, et les règles pour la compilation.
+
+Question 2 : Création et intégration de composants
+--------------------------------------------------
+
+Commande pour générer un composant profil ?
+Réponse : c) ng generate component profil
+
+Fichier non créé automatiquement ?
+Réponse : d) profil.service.ts
+
+Seuls le .ts, .html, .css et .spec.ts sont créés.
+
+Décorateur pour un composant ?
+Réponse : b) @Component
+
+Intégration d’un composant dans un parent ?
+Réponse : a) La balise HTML correspondant au sélecteur du composant
+
+Exemple : <app-profil></app-profil>
+
+Commande pour créer un composant dans un sous-dossier ?
+Réponse : a) ng generate component composants/utilisateur
+
+Question 3 : Liaison de données bidirectionnelle avec ngModel
+-------------------------------------------------------------
+
+Syntaxe correcte pour ngModel ?
+Réponse : c) [(ngModel)]="nom"
+
+Les crochets [] sont pour la liaison Vue ← Modèle, et () pour Modèle ← Vue. Les deux combinés = bidirectionnelle.
+
+Module à importer pour ngModel ?
+Réponse : b) FormsModule
+
+Différence principale entre liaison unidirectionnelle et bidirectionnelle ?
+Réponse : b) La liaison unidirectionnelle met à jour la vue lorsque le modèle change, la bidirectionnelle synchronise automatiquement modèle et vue.
+
+Package contenant ngModel ?
+Réponse : c) @angular/forms
+
+Importance de la liaison bidirectionnelle ?
+Réponse : b) Pour synchroniser automatiquement les données entre le modèle et la vue.
+
+Question 4 : AppModule
+-----------------------
+
+Rôle principal de l’AppModule ?
+Réponse : c) Déclare les composants, directives, pipes et importe les modules nécessaires.
+
+Décorateur pour un module ?
+Réponse : a) @NgModule
+
+Tableau pour importer FormsModule ?
+Réponse : b) imports
+
+Conséquence d’oublier un module dans AppModule ?
+Réponse : c) Les fonctionnalités liées au module manquant ne fonctionneront pas, et des erreurs pourraient survenir à l’exécution.
+
+Fichier contenant AppModule par défaut ?
+Réponse : b) app.module.ts
+
+Question 5 : Déclaration des composants dans AppModule
+------------------------------------------------------
+
+Pourquoi déclarer les composants dans AppModule ?
+Réponse : a) Pour que les composants puissent être utilisés dans les templates d’autres composants du même module.
+
+Tableau pour déclarer composants, directives, pipes ?
+Réponse : b) declarations
+
+Conséquence d’utiliser un composant non déclaré ?
+Réponse : b) Angular génère une erreur indiquant que le composant n’est pas une entité connue.
+
+Peut-on déclarer un composant dans plusieurs modules ?
+Réponse : b) Non, un composant ne peut être déclaré que dans un seul module.
+
+Bonne pratique pour organiser les déclarations ?
+Réponse : b) Créer des modules fonctionnels ou de fonctionnalités et y déclarer les composants liés.
+
+Questions ouvertes : Réponses synthétiques
+------------------------------------------
+
+*Rôle de app.component.ts:
+	Contient la classe du composant racine (AppComponent).
+	Définit le template et le style par défaut de l’application.
+	main.ts bootstrappe l’AppModule, qui lui déclare AppComponent.
+
+*Création et intégration d’un composant Angular
+	Commande CLI : ng generate component nomComposant.
+	Fichiers générés : .ts, .html, .css, .spec.ts.
+	Déclaration du composant dans AppModule ou un module fonctionnel.
+	Intégration dans le parent via la balise du sélecteur du composant.
+
+*Pourquoi importer FormsModule pour ngModel ?
+
+	FormsModule contient les directives et services pour gérer les formulaires.
+	Permet à ngModel de lier les champs de formulaire au modèle du composant.
+
+*Liaison de données bidirectionnelle
+	Synchronisation automatique entre modèle et vue.
+	Exemple : <input [(ngModel)]="nomUtilisateur"> → la variable nomUtilisateur est mise à jour en temps réel.
+
+*Conséquences de ne pas déclarer un composant
+	Angular ne reconnaît pas le composant.
+	Erreurs lors de l’exécution ou compilation.
+	Les templates ne pourront pas afficher le composant.

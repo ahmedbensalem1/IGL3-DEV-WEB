@@ -1,0 +1,100 @@
+<div class="game-container">
+  <h2>🎯 Quiz Interactif</h2>
+  
+  <div *ngIf="questionActuelle < questions.length" class="question-container">
+    
+    <div class="chronometre" [class.urgence]="tempsRestant <= 10">
+      ⏱️ Temps restant: {{ tempsRestant }}s
+    </div>
+    
+    <div class="progression">
+      <div class="barre-progression" [style.width]="(questionActuelle / questions.length) * 100 + '%'"></div>
+      <span>Question {{ questionActuelle + 1 }}/{{ questions.length }}</span>
+    </div>
+    
+    <div class="question">
+      <h3>{{ questions[questionActuelle].question }}</h3>
+    </div>
+    
+    <div class="options">
+      <button 
+        *ngFor="let option of questions[questionActuelle].options; let i = index"
+        (click)="selectionnerReponse(option)"
+        [disabled]="reponseDonnee"
+        [class.selected]="reponseSelectionnee === option"
+        [class.correct]="reponseDonnee && option === questions[questionActuelle].reponse"
+        [class.incorrect]="reponseDonnee && reponseSelectionnee === option && option !== questions[questionActuelle].reponse"
+        class="btn-option">
+        <span class="option-letter">{{ getOptionLetter(i) }}</span>
+        {{ option }}
+      </button>
+    </div>
+
+    <div *ngIf="reponseDonnee" class="feedback">
+      <div *ngIf="bonneReponse" class="bonne-reponse">
+        <h4>✅ Excellente réponse !</h4>
+        <p>+10 points ! Vous maîtrisez bien ce sujet.</p>
+      </div>
+      <div *ngIf="!bonneReponse" class="mauvaise-reponse">
+        <h4>❌ Réponse incorrecte</h4>
+        <p>La bonne réponse était: <strong>{{ questions[questionActuelle].reponse }}</strong></p>
+      </div>
+      
+      <button (click)="questionSuivante()" class="btn-suivant">
+        {{ questionActuelle < questions.length - 1 ? 'Question Suivante →' : 'Voir les résultats' }}
+      </button>
+    </div>
+  </div>
+  
+  <div *ngIf="questionActuelle >= questions.length" class="resultat-final">
+    <div class="trophy">🏆</div>
+    <h3>Quiz Terminé !</h3>
+    
+    <div class="statistiques">
+      <div class="stat-card">
+        <div class="stat-value">{{ score }}</div>
+        <div class="stat-label">Score Final</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">{{ nombreBonnesReponses }}</div>
+        <div class="stat-label">Bonnes Réponses</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">{{ nombreMauvaisesReponses }}</div>
+        <div class="stat-label">Mauvaises Réponses</div>
+      </div>
+    </div>
+    
+    <div class="performance">
+      <h4>Votre performance</h4>
+      <div class="pourcentage">{{ (nombreBonnesReponses / questions.length) * 100 | number:'1.0-0' }}%</div>
+      <p>
+        <span *ngIf="(nombreBonnesReponses / questions.length) >= 0.8">🌟 Performance exceptionnelle !</span>
+        <span *ngIf="(nombreBonnesReponses / questions.length) >= 0.6 && (nombreBonnesReponses / questions.length) < 0.8">👍 Bon travail !</span>
+        <span *ngIf="(nombreBonnesReponses / questions.length) < 0.6">💪 Continuez à vous entraîner !</span>
+      </p>
+    </div>
+    
+    <button (click)="recommencer()" class="btn-recommencer">
+      🔄 Recommencer le Quiz
+    </button>
+  </div>
+  
+  <div class="tableau-bord">
+    <h4>Tableau de Bord</h4>
+    <div class="stats">
+      <div class="stat-mini">
+        <span class="label">Score</span>
+        <span class="value">{{ score }}</span>
+      </div>
+      <div class="stat-mini">
+        <span class="label">Bonnes</span>
+        <span class="value bonne">{{ nombreBonnesReponses }}</span>
+      </div>
+      <div class="stat-mini">
+        <span class="label">Mauvaises</span>
+        <span class="value mauvaise">{{ nombreMauvaisesReponses }}</span>
+      </div>
+    </div>
+  </div>
+</div>

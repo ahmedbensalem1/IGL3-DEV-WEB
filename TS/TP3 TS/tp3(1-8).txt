@@ -1,0 +1,235 @@
+ex1:
+----
+console.log("hello typescript!")
+-->node tp3.ts
+
+ex2:
+----
+1/ let Name : string ="ahmed";
+   let Age : number = 21;
+   let isAdmin : boolean = true;
+
+2/ let Scores : number[]=[15,17,18];
+
+3/ let Etudiant :[string,number]=[Name,Age];
+
+4/ enum Role {User , Admin , SuperAdmin}
+   let userRole: Role = Role.Admin;
+
+ex3:
+----
+1/ let id : number|string;
+   id=10;
+
+2/ type A = { a:string };
+   type B = { b:number };
+   type C = A & B ;
+   const obj : C ={
+     a:'ahmed',
+     b:21
+   };
+
+3/ type Status = 'pending' | 'done' | 'canceled' ;
+   let currentStatus: Status = "pending";
+
+4/ let varr :unknown ='hello';
+   let strlength:number=(varr as string).length;
+//ou bien:
+   if (typeof varr ==="string"){
+      let strlength:number=(varr as string).length;
+   }
+
+ex4:
+----
+1/ interface User {
+     id:number;
+     name:string;
+     email?:string;
+     readonly isAdmin:boolean;
+   }
+2/ const user1 : User={
+     id:1,
+     name:'ahmed',
+     email:'ahmedbensalem2411@gmail.com',
+     isAdmin:true,
+   }
+
+3/ interface Admin extends User{
+     permissions:string[],
+   }
+
+ex5:
+----
+1/ function add(a:number,b:number):number
+      {   return a+b; }
+
+2/ function greet(name: string, age?: number)
+   {
+
+     if (age !== undefined) {
+        console.log(`Salut ${name}, tu as ${age} ans !`);
+     } 
+     else {
+     console.log(`Salut ${name} !`);
+     }
+    }
+//ou bien:
+   function greeet(name: string, age?:number): string 
+   {
+      return age ? 
+            `Hello ${name}, ${age} ans` :
+            `Hello ${name}`;
+   }
+
+3/  function power(base: number, exp: number = 2):number
+    {
+      return base**exp;
+    }
+
+4/  function combine(a: string, b: string): string;
+    function combine(a: number, b: number): number;
+
+    function combine(a: any, b: any): any 
+    {
+        return a + b;
+    }
+
+ex6:
+----
+1/class Person {
+    name: string;
+    age: number;
+    constructor(name: string, age: number) {
+        this.name = name;
+        this.age = age;
+    }
+    greet():string{
+        return `je m'appelle ${this.name} et mon age est ${this.age} `
+    }
+}
+
+2/class Student extends Person{
+    school:string;
+    constructor(name: string, age: number, school: string) {
+        super(name, age);
+        this.school = school;
+  }
+}
+
+3/abstract class Shape{
+    abstract area():void;
+}
+
+class Circle extends Shape {
+  radius: number;
+
+  constructor(radius: number) {
+    super();
+    this.radius = radius;
+  }
+
+  area(): number {
+    return Math.PI * this.radius * this.radius;
+  }
+}
+class Rectangle extends Shape{
+    Longueur :number;
+    Largeur : number;
+    constructor(Longueur:number,Largeur : number){
+        super();
+        this.Longueur=Longueur;
+        this.Largeur=Largeur;
+    }
+    area():number{
+        return this.Longueur*this.Largeur;
+    }
+}
+4/interface Drivable 
+{ 
+    drive(): void;
+}
+class Car implements Drivable{
+    drive(){
+        console.log('Vroom Vroom');
+    }
+}
+
+ex7:
+-----
+1/  function  identity<T>(value: T): T
+    {
+       return value;
+    }
+
+
+2/  function  getFirst<T>(arr: T[]): T
+    {
+      return arr[0];
+    }
+
+3/  class Repository<T>
+    {
+      private  value :T[];
+      constructor(value: T[]) {this.value=value;}
+
+      add(v:T):void
+      {
+        this.value.push(v);
+      }
+      getAll(): T[] 
+      {
+        return this.value;
+      }
+     }
+
+4/  interface ApiResponse<T>
+    {
+      data: T ;
+      error?:string;
+    }
+
+ex8:
+1/ math.ts:
+export function add(a: number, b: number): number {
+    return a + b;
+}
+
+2/ main.ts:
+import { add } from "./math.js";
+console.log(add(5, 7));
+
+3/
+math.ts:
+export function add(a: number, b: number): number {
+    return a + b;
+}
+export function subtract(a: number, b: number): number {
+    return a - b;
+}
+
+index.ts:
+export { add, subtract } from "./math";
+
+main.ts:
+import { add, subtract } from "./index";
+console.log(add(10, 5));     
+console.log(subtract(10, 5)); 
+
+4/
+types.ts:
+export type User = {
+    id: number;
+    name: string;
+};
+
+main.ts:
+import type { User } from "./types";
+const u: User = {
+    id: 1,
+    name: "Ahmed"
+};
+console.log(u);
+
+
+
+

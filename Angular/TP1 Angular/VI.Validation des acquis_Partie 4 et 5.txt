@@ -1,0 +1,65 @@
+//Partie 4:
+// 1. Variables primitives
+let nom: string = "Ahmed";
+let age: number = 20;
+let actif: boolean = true;
+
+// 2. Fonction typée
+function somme(a: number, b: number): number {
+  return a + b;
+}
+
+// 3. Interface Etudiant 
+interface Etudiant {
+  id: number;
+  nom: string;
+  prenom: string;
+  age: number;
+}
+
+// 4. Classe implémentant l’interface Etudiant
+class EtudiantImpl implements Etudiant {
+  id: number;
+  nom: string;
+  prenom: string;
+  age: number;
+
+  constructor(id: number, nom: string, prenom: string, age: number) {
+    this.id = id;
+    this.nom = nom;
+    this.prenom = prenom;
+    this.age = age;
+  }
+
+  afficher(): string {
+    return `ID: ${this.id}, Nom: ${this.nom}, Prenom: ${this.prenom}, Age: ${this.age}`;
+  }
+}
+
+let e1 = new EtudiantImpl(1, "Ben Salem", "Ahmed", 22);
+console.log(e1.afficher());
+
+//Partie 5:
+// 1. Fonction générique 
+function createArray<T>(values: T[]): T[] {
+  return values;
+}
+
+let numbers = createArray<number>([1, 2, 3]);
+let strings = createArray<string>(["a", "b", "c"]);
+
+// 2. Union + type optionnel
+function afficherInfo(info: string | number, prefix?: string): void {
+    if (prefix) console.log(prefix + " : " + info);
+    else console.log(info);
+}
+
+// 3. Enumérations
+enum Role {
+  Admin,
+  User,
+  Invité
+}
+
+let userRole: Role = Role.User;
+console.log("Role utilisateur :", userRole);

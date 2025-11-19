@@ -1,0 +1,158 @@
+<div class="form-section">
+  <h2>{{ isEditMode ? 'Modifier le livre' : 'Ajouter un nouveau livre' }}</h2>
+  
+  <form #bookForm="ngForm" (ngSubmit)="onSubmit(bookForm)" class="book-form">
+    
+    <div class="form-group">
+      <label for="title">Titre *</label>
+      <input 
+        type="text" 
+        id="title" 
+        name="title" 
+        [(ngModel)]="book.title" 
+        #title="ngModel"
+        required 
+        minlength="3"
+        class="form-control">
+      
+      <div *ngIf="title.invalid && title.dirty" class="error-message">
+        <div *ngIf="title.errors?.['required']">Le titre est obligatoire</div>
+        <div *ngIf="title.errors?.['minlength']">Le titre doit avoir au moins 3 caractères</div>
+        <div *ngIf="!isTitleValid() && title.value">Le titre ne peut pas être composé uniquement de chiffres</div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="author">Auteur *</label>
+      <input 
+        type="text" 
+        id="author" 
+        name="author" 
+        [(ngModel)]="book.author" 
+        #author="ngModel"
+        required 
+        minlength="3"
+        class="form-control">
+      
+      <div *ngIf="author.invalid && author.dirty" class="error-message">
+        <div *ngIf="author.errors?.['required']">L'auteur est obligatoire</div>
+        <div *ngIf="author.errors?.['minlength']">L'auteur doit avoir au moins 3 caractères</div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="publisherEmail">Email de l'éditeur *</label>
+      <input 
+        type="email" 
+        id="publisherEmail" 
+        name="publisherEmail" 
+        [(ngModel)]="book.publisherEmail" 
+        #publisherEmail="ngModel"
+        required 
+        email
+        class="form-control">
+      
+      <div *ngIf="publisherEmail.invalid && publisherEmail.dirty" class="error-message">
+        <div *ngIf="publisherEmail.errors?.['required']">L'email est obligatoire</div>
+        <div *ngIf="publisherEmail.errors?.['email']">Format d'email invalide</div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="publisherPhone">Téléphone (Tunisie)</label>
+      <input 
+        type="text" 
+        id="publisherPhone" 
+        name="publisherPhone" 
+        [(ngModel)]="book.publisherPhone" 
+        #publisherPhone="ngModel"
+        pattern="^[0-9]{8}$"
+        class="form-control">
+      
+      <div *ngIf="publisherPhone.invalid && publisherPhone.dirty" class="error-message">
+        Le numéro doit contenir exactement 8 chiffres
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="releaseDate">Date de publication *</label>
+      <input 
+        type="date" 
+        id="releaseDate" 
+        name="releaseDate" 
+        [(ngModel)]="book.releaseDate" 
+        #releaseDate="ngModel"
+        required
+        [max]="getCurrentYear() + '-12-31'"
+        class="form-control">
+      
+      <div *ngIf="releaseDate.invalid && releaseDate.dirty" class="error-message">
+        <div *ngIf="releaseDate.errors?.['required']">La date de publication est obligatoire</div>
+        <div *ngIf="book.releaseDate && getReleaseYear() <= 1900">
+          L'année doit être supérieure à 1900
+        </div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="category">Catégorie *</label>
+      <select 
+        id="category" 
+        name="category" 
+        [(ngModel)]="book.category" 
+        #category="ngModel"
+        required
+        class="form-control">
+        <option value="">Sélectionnez une catégorie</option>
+        <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+      </select>
+      
+      <div *ngIf="category.invalid && category.dirty" class="error-message">
+        La catégorie est obligatoire
+      </div>
+    </div>
+
+    <div class="form-group checkbox-group">
+      <label>
+        <input 
+          type="checkbox" 
+          name="isAvailable" 
+          [(ngModel)]="book.isAvailable">
+        Disponible
+      </label>
+    </div>
+
+    <div class="form-group">
+      <label for="stock">Stock</label>
+      <input 
+        type="number" 
+        id="stock" 
+        name="stock" 
+        [(ngModel)]="book.stock" 
+        #stock="ngModel"
+        min="0"
+        class="form-control">
+      
+      <div *ngIf="stock.invalid && stock.dirty" class="error-message">
+        Le stock ne peut pas être négatif
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button 
+        type="submit" 
+        [disabled]="bookForm.invalid || !isTitleValid()"
+        class="btn btn-primary">
+        {{ isEditMode ? 'Mettre à jour' : 'Ajouter' }}
+      </button>
+      
+      <button 
+        *ngIf="isEditMode"
+        type="button" 
+        (click)="onCancel()"
+        class="btn btn-secondary">
+        Annuler
+      </button>
+    </div>
+  </form>
+</div>

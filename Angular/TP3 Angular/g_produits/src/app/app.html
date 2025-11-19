@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application Angular</title>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>{{ title }}</h1>
+        </header>
+
+        <main>
+            <section>
+                <h2>Interpolation</h2>
+                <app-bienvenue></app-bienvenue>
+            </section>
+
+            <hr>
+
+            <section>
+                <h2> Produit</h2>
+                <app-produit 
+                    [nomProduit]="'Ordinateur Portable'"
+                    (ajouterAuPanier)="gererAjoutAuPanier($event)">
+                </app-produit>
+            </section>
+
+            <hr>
+            <section>
+                <h2>Two-Way Data Binding</h2>
+                <app-utilisateur></app-utilisateur>
+            </section>
+
+            <hr>
+
+            <section>
+                <h2> Panier</h2>
+                <app-panier [items]="panierItems"></app-panier>
+            </section>
+
+            <hr>
+
+            <section>
+                <h2>Jeu de Quiz</h2>
+                <app-game></app-game>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

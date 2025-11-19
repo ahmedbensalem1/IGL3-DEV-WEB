@@ -1,0 +1,166 @@
+<div class="utilisateur-container">
+  <h3>Two-Way Data Binding avec ngModel</h3>
+  
+  <div class="formulaire">
+    <div class="form-group">
+      <label for="nomInput">Votre nom :</label>
+      <input 
+        [(ngModel)]="nom" 
+        id="nomInput"
+        placeholder="Entrez votre nom complet" 
+        class="form-control"
+        maxlength="50">
+      <div class="form-info">
+        <span class="char-count">{{ nombreCaracteres }}/50 caractères</span>
+        <span class="validation" [class.valid]="nom.length >= 2">
+          {{ nom.length >= 2 ? '✓ Valide' : '✗ Minimum 2 caractères' }}
+        </span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="emailInput">Votre email :</label>
+      <input 
+        [(ngModel)]="email" 
+        id="emailInput"
+        type="email"
+        placeholder="exemple@email.com" 
+        class="form-control">
+      <div class="form-info">
+        <span class="validation" [class.valid]="email.includes('@')">
+          {{ email.includes('@') ? '✓ Format valide' : '✗ Format email requis' }}
+        </span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="ageInput">Votre âge :</label>
+      <input 
+        [(ngModel)]="age" 
+        id="ageInput"
+        type="number"
+        placeholder="25" 
+        class="form-control"
+        min="0"
+        max="120">
+      <div class="form-info">
+        <span class="validation" [class.valid]="age !== null && age >= 0">
+          {{ age !== null && age >= 0 ? '✓ Âge valide' : '✗ Âge requis' }}
+        </span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="villeInput">Votre ville :</label>
+      <select 
+        [(ngModel)]="ville" 
+        id="villeInput"
+        class="form-control">
+        <option value="">Sélectionnez une ville</option>
+        <option value="Paris">Paris</option>
+        <option value="Lyon">Lyon</option>
+        <option value="Marseille">Marseille</option>
+        <option value="Toulouse">Toulouse</option>
+        <option value="Nice">Nice</option>
+        <option value="Autre">Autre</option>
+      </select>
+      <div class="form-info">
+        <span class="validation" [class.valid]="ville.length >= 2">
+          {{ ville.length >= 2 ? '✓ Ville sélectionnée' : '✗ Ville requise' }}
+        </span>
+      </div>
+    </div>
+
+    <div class="form-group checkbox-group">
+      <label class="checkbox-label">
+        <input 
+          [(ngModel)]="accepteConditions" 
+          type="checkbox"
+          class="checkbox-input">
+        <span class="checkmark"></span>
+        J'accepte les conditions d'utilisation
+      </label>
+    </div>
+
+    <div class="actions">
+      <button 
+        (click)="reinitialiserFormulaire()" 
+        class="btn btn-secondary"
+        [disabled]="!nom && !email && !age && !ville">
+        🔄 Réinitialiser
+      </button>
+      
+      <button 
+        (click)="soumettreFormulaire()" 
+        class="btn btn-primary"
+        [disabled]="!formulaireValide">
+        ✅ Soumettre le Formulaire
+      </button>
+    </div>
+  </div>
+
+  <div *ngIf="nom" class="previsualisation">
+    <h4>👋 Aperçu de votre profil</h4>
+    
+    <div class="preview-card">
+      <div class="preview-header">
+        <div class="avatar">{{ nom.charAt(0).toUpperCase() }}</div>
+        <div class="user-info">
+          <strong>{{ nom }}</strong>
+          <span class="email">{{ email || 'Non renseigné' }}</span>
+        </div>
+      </div>
+      
+      <div class="preview-details">
+        <div class="detail">
+          <span class="label">Âge:</span>
+          <span class="value">{{ age !== null ? age + ' ans' : 'Non renseigné' }}</span>
+        </div>
+        <div class="detail">
+          <span class="label">Ville:</span>
+          <span class="value">{{ ville || 'Non renseignée' }}</span>
+        </div>
+        <div class="detail">
+          <span class="label">Conditions:</span>
+          <span class="value" [class.accepted]="accepteConditions">
+            {{ accepteConditions ? '✓ Acceptées' : '✗ En attente' }}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="formatting-info">
+      <h5>Transformations du nom :</h5>
+      <div class="format-grid">
+        <div class="format-item">
+          <span class="format-label">Original :</span>
+          <code>{{ nom }}</code>
+        </div>
+        <div class="format-item">
+          <span class="format-label">Majuscules :</span>
+          <code>{{ nomEnMajuscules }}</code>
+        </div>
+        <div class="format-item">
+          <span class="format-label">Minuscules :</span>
+          <code>{{ nomEnMinuscules }}</code>
+        </div>
+        <div class="format-item">
+          <span class="format-label">Longueur :</span>
+          <code>{{ nombreCaracteres }} caractères</code>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div *ngIf="!nom" class="message-invite">
+    <div class="invite-icon">👤</div>
+    <h4>Créez votre profil</h4>
+    <p>Remplissez le formulaire pour personnaliser votre expérience et voir le two-way data binding en action !</p>
+    <ul class="invite-features">
+      <li>✅ Saisie en temps réel</li>
+      <li>✅ Validation immédiate</li>
+      <li>✅ Prévisualisation instantanée</li>
+      <li>✅ Transformations dynamiques</li>
+    </ul>
+  </div>
+</div>

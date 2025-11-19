@@ -1,0 +1,28 @@
+Activité 4 : Comprendre le rôle du FormsModule:
+----------------------------------------------
+1. Expérimentation sans FormsModule:
+Si on commente l'importation dans app.module.ts :
+import { FormsModule } from '@angular/forms';
+
+on obtient l’erreur :
+Can't bind to 'ngModel' since it isn't a known property of 'input'
+
+2. Analyse théorique:
+*Pourquoi FormsModule est nécessaire ?
+-->Parce que :
+-ngModel fait partie des Template-driven Forms d’Angular
+-FormsModule déclare les directives nécessaires :
+   .NgModel
+   .NgForm
+   .NgControl
+Sans lui → Angular ne comprend pas [(ngModel)].
+
+*Rôle de AppModule dans la gestion des modules ?
+-AppModule (fichier app.ts) est le module racine de l'application.
+-Il :
+.déclare les composants (declarations)
+.importe les modules nécessaires (imports)
+.configure les dépendances
+.démarre l'application via bootstrap
+
+3. Restauration

@@ -1,0 +1,47 @@
+Caractéristiques principales:
+-----------------------------
+1/Angular:
+-Très structuré, opinionated
+-TypeScript obligatoire
+-CLI puissante (ng generate, ng serve…)
+-Routing, HTTP Client, Formulaires intégrés
+
+2/React
+-Très flexible
+-JSX
+-Énorme écosystème externe (Redux, React Router…)
+-Composants fonctionnels + hooks
+
+3/Vue.js
+-Très simple à apprendre
+-Syntaxe claire (HTML + JS + CSS séparé)
+-Très léger
+-Bonne documentation
+
+Avantages / Inconvénients:
+--------------------------
+1/Angular
+a/Avantages :
+-Complet (routing, HTTP, formulaires…)
+-Très robuste
+-Idéal pour les grandes applications
+b/Inconvénients :
+-Courbe d’apprentissage élevée
+-Projet lourd
+
+2/React
+a/Avantages :
+-Très flexible
+-Ultra populaire
+-Performances élevées
+b/Inconvénients :
+-Beaucoup de dépendances externes
+-Pas vraiment un “framework”
+
+3/Vue.js
+a/Avantages :
+-Simple et intuitif
+-Très rapide
+-Parfait pour les débutants
+b/Inconvénients :
+-Moins utilisé dans les grandes entreprises
